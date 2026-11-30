@@ -1,1 +1,1 @@
-{"version":3,"file":"transacoes.d.ts","sourceRoot":"","sources":["../src/transacoes.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,SAAS,EAAE,MAAM,YAAY,CAAC;AAE5C,wBAAgB,oBAAoB,CAAC,UAAU,EAAE,SAAS,EAAE,GAAG,IAAI,CAkClE"}
+{"version":3,"file":"transacoes.d.ts","sourceRoot":"","sources":["../src/transacoes.ts"],"names":[],"mappings":"AACA,OAAO,KAAK,EAAE,SAAS,EAAE,MAAM,YAAY,CAAC;AAE5C,wBAAgB,oBAAoB,CAClC,UAAU,EAAE,SAAS,EAAE,EACvB,UAAU,EAAE,MAAM,IAAI,EACtB,aAAa,EAAE,CAAC,KAAK,EAAE,MAAM,KAAK,IAAI,GACrC,IAAI,CAsGN"}

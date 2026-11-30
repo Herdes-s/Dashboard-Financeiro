@@ -7,7 +7,7 @@ import { updateBalance } from "./dashboard.js";
 // --- Construção do gráfico ---
 import { graphc } from "./renderChart.js";
 // --- Abrir, fechar e controlar o formulário ---
-import { inicializarModal } from "./modal.js";
+import { abrirModal, definirIndice, inicializarModal } from "./modal.js";
 import { renderizarTransacoes } from "./transacoes.js";
 import { carregarTransacoes } from "./storage.js";
 // === ORGANIZADOR DE CHAMADA DE FUNÇÕES ===
@@ -17,11 +17,13 @@ function inicializarAplicacao() {
     switchTab();
     graphc(valores.entrada, valores.saida);
     inicializarModal();
-    renderizarTransacoes(carregarTransacoes());
+    renderizarTransacoes(carregarTransacoes(), abrirModal, definirIndice);
 }
 // --- Garante que os elementos do HTML existam antes de registrar os eventos. ---
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", inicializarAplicacao, { once: true });
+    document.addEventListener("DOMContentLoaded", inicializarAplicacao, {
+        once: true,
+    });
 }
 else {
     inicializarAplicacao();

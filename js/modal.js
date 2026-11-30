@@ -4,6 +4,11 @@ const modal = document.querySelector("#modal");
 const btnNew = document.querySelector("#btn-new");
 const btnCancelar = document.querySelector("#btn-cancelar");
 const form = document.querySelector("#form");
+const btnSubmit = document.querySelector('#form button[type="submit"]');
+let indiceEdicao = null;
+export function definirIndice(index) {
+    indiceEdicao = index;
+}
 export function abrirModal() {
     if (modal && !modal.open) {
         modal.showModal();
@@ -15,8 +20,22 @@ export function fecharModal() {
     }
 }
 export function inicializarModal() {
-    btnNew === null || btnNew === void 0 ? void 0 : btnNew.addEventListener("click", abrirModal);
-    btnCancelar === null || btnCancelar === void 0 ? void 0 : btnCancelar.addEventListener("click", fecharModal);
+    btnNew === null || btnNew === void 0 ? void 0 : btnNew.addEventListener("click", () => {
+        indiceEdicao = null;
+        form === null || form === void 0 ? void 0 : form.reset();
+        if (btnSubmit) {
+            btnSubmit.textContent = "Adicionar transação";
+        }
+        abrirModal();
+    });
+    btnCancelar === null || btnCancelar === void 0 ? void 0 : btnCancelar.addEventListener("click", () => {
+        indiceEdicao = null;
+        form === null || form === void 0 ? void 0 : form.reset();
+        if (btnSubmit) {
+            btnSubmit.textContent = "Adicionar transação";
+        }
+        fecharModal();
+    });
     if (!form)
         return;
     form.addEventListener("submit", (event) => {
@@ -44,13 +63,20 @@ export function inicializarModal() {
         }
         // carrega os dados salvos no navegador na variavel transacoes.
         const transacoes = carregarTransacoes();
-        // adiciona novaTransacao dentro da variavel que carregou os dados existente no naavegador.
-        transacoes.push(novaTransacao);
-        // salva todos os dados que já tinha salvo e os novos para não perder nenhum
+        if (indiceEdicao !== null) {
+            transacoes.splice(indiceEdicao, 1, novaTransacao);
+            indiceEdicao = null;
+        }
+        else {
+            transacoes.push(novaTransacao);
+        }
         salvarTransacoes(transacoes);
-        renderizarTransacoes(transacoes);
+        renderizarTransacoes(transacoes, abrirModal, definirIndice);
         fecharModal();
         form.reset();
+        if (btnSubmit) {
+            btnSubmit.textContent = "Adicionar transação";
+        }
     });
 }
 //# sourceMappingURL=modal.js.map

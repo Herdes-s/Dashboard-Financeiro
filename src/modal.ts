@@ -6,6 +6,15 @@ const modal = document.querySelector<HTMLDialogElement>("#modal");
 const btnNew = document.querySelector<HTMLButtonElement>("#btn-new");
 const btnCancelar = document.querySelector<HTMLButtonElement>("#btn-cancelar");
 const form = document.querySelector<HTMLFormElement>("#form");
+const btnSubmit = document.querySelector<HTMLButtonElement>(
+  '#form button[type="submit"]',
+);
+
+let indiceEdicao: number | null = null;
+
+export function definirIndice(index: number): void {
+  indiceEdicao = index;
+}
 
 export function abrirModal(): void {
   if (modal && !modal.open) {
@@ -20,8 +29,27 @@ export function fecharModal(): void {
 }
 
 export function inicializarModal(): void {
-  btnNew?.addEventListener("click", abrirModal);
-  btnCancelar?.addEventListener("click", fecharModal);
+  btnNew?.addEventListener("click", () => {
+    indiceEdicao = null;
+    form?.reset();
+
+    if (btnSubmit) {
+      btnSubmit.textContent = "Adicionar transação";
+    }
+
+    abrirModal();
+  });
+
+  btnCancelar?.addEventListener("click", () => {
+    indiceEdicao = null;
+    form?.reset();
+
+    if (btnSubmit) {
+      btnSubmit.textContent = "Adicionar transação";
+    }
+
+    fecharModal();
+  });
 
   if (!form) return;
 
@@ -55,13 +83,23 @@ export function inicializarModal(): void {
 
     // carrega os dados salvos no navegador na variavel transacoes.
     const transacoes = carregarTransacoes();
-    // adiciona novaTransacao dentro da variavel que carregou os dados existente no naavegador.
-    transacoes.push(novaTransacao);
-    // salva todos os dados que já tinha salvo e os novos para não perder nenhum
+
+    if (indiceEdicao !== null) {
+      transacoes.splice(indiceEdicao, 1, novaTransacao);
+      indiceEdicao = null;
+    } else {
+      transacoes.push(novaTransacao);
+    }
+
     salvarTransacoes(transacoes);
-    renderizarTransacoes(transacoes);
+
+    renderizarTransacoes(transacoes, abrirModal, definirIndice);
 
     fecharModal();
     form.reset();
+
+    if (btnSubmit) {
+      btnSubmit.textContent = "Adicionar transação";
+    }
   });
 }
